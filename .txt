@@ -1,0 +1,41 @@
+Migration in username
+
+Migration install
+npm install -g db-migrate db-migrate-mysql
+
+create karava mate commandline - Terminal kholke run karo:
+db-migrate create add_firstname_lastname_to_users --config database.js
+
+Migration apply karva:
+db-migrate up --config database.js --env dev
+
+Migration undo karva:
+db-migrate down --config database.js --env dev
+
+MySQL Workbench ma:
+DESCRIBE users;
+
+1. up → columns add kare che.
+2. down → rollback ma columns remove kare che.
+
+
+Step 2: Correct database select karo
+1. Database double-click karo. Bold thayi jase.
+2. Pachhi query run karo:
+
+ALTER TABLE users
+ADD COLUMN first_name VARCHAR(255),
+ADD COLUMN last_name VARCHAR(255);
+
+
+Solution 2: WHERE clause use karo (recommended)
+Agar tamara table ma id primary key che:
+
+UPDATE users
+SET 
+    first_name = SUBSTRING_INDEX(username, ' ', 1),
+    last_name = TRIM(SUBSTRING(username, LENGTH(SUBSTRING_INDEX(username, ' ', 1)) + 2))
+WHERE id > 0;
+
+
+
